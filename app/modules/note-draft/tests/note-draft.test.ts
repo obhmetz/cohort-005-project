@@ -8,7 +8,6 @@ describe("describeNoteDraft", () => {
       length: 13,
       max: MAX_NOTE_LENGTH,
       tooLong: false,
-      empty: false,
       unsaved: true,
       canSave: true,
     });
@@ -16,7 +15,6 @@ describe("describeNoteDraft", () => {
 
   it("has nothing to save when the box is empty", () => {
     const draft = describeNoteDraft("", null);
-    expect(draft.empty).toBe(true);
     expect(draft.unsaved).toBe(false);
     expect(draft.canSave).toBe(false);
   });
@@ -24,7 +22,6 @@ describe("describeNoteDraft", () => {
   it("treats whitespace alone as empty", () => {
     const draft = describeNoteDraft("   \n  ", null);
     expect(draft.length).toBe(0);
-    expect(draft.empty).toBe(true);
     expect(draft.canSave).toBe(false);
   });
 
@@ -50,7 +47,6 @@ describe("describeNoteDraft", () => {
   it("does not offer to save a saved note cleared to nothing", () => {
     const draft = describeNoteDraft("", "Something");
     expect(draft.unsaved).toBe(true);
-    expect(draft.empty).toBe(true);
     expect(draft.canSave).toBe(false);
   });
 

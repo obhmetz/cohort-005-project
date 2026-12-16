@@ -5,7 +5,6 @@ export type NoteDraft = {
   length: number;
   max: number;
   tooLong: boolean;
-  empty: boolean;
   /** Differs from what is saved, so there is something to save. */
   unsaved: boolean;
   canSave: boolean;
@@ -22,7 +21,6 @@ export function readDraft(draft: string, saved: string | null): NoteDraft {
     length,
     max: MAX_NOTE_LENGTH,
     tooLong,
-    empty,
     unsaved,
     canSave: unsaved && !empty && !tooLong,
   };
