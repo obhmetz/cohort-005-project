@@ -145,6 +145,23 @@
         "max-lines": "off"
       }
     },
+    // Moved verbatim out of courses.$slug.lessons.$lessonId.tsx, which was
+    // already exempt, so the route fits the pre-commit token limit. Remove each
+    // entry once its long functions are split.
+    {
+      "files": [
+        "app/components/lesson/curriculum-sidebar.tsx",
+        "app/components/lesson/full-lesson.tsx",
+        "app/components/lesson/locked-lesson.tsx",
+        "app/components/lesson/quiz-section.tsx",
+        "app/modules/lesson-viewer/lib/course.ts",
+        "app/modules/lesson-viewer/lib/quiz.ts",
+        "app/modules/lesson-viewer/lib/thread.ts"
+      ],
+      "rules": {
+        "max-lines-per-function": "off"
+      }
+    },
     {
       "files": [
         "app/components/comment-thread.tsx",
