@@ -9,7 +9,7 @@ export function useAutoplay() {
     try {
       setEnabled(localStorage.getItem(AUTOPLAY_KEY) === "true");
     } catch {
-      /* silently fail */
+      /* Storage can be blocked (private mode, cookie settings); autoplay then just stays off. */
     }
   }, []);
 
@@ -19,7 +19,7 @@ export function useAutoplay() {
       try {
         localStorage.setItem(AUTOPLAY_KEY, String(next));
       } catch {
-        /* silently fail */
+        /* Storage can be blocked; the toggle still works for this page. */
       }
       return next;
     });
